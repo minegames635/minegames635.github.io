@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.minegames.pingly",
+      "sha256_cert_fingerprints": [
+        "18:EF:63:FC:F2:6D:AA:3A:36:46:F1:3D:CC:E7:AA:51:79:9F:1C:32:96:74:7B:1E:A8:B1:69:54:D4:F7:76:FD"
+      ]
+    }
+  }
+]
