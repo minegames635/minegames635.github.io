@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pingly • MineGames</title><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#131733">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 0%,#373075,transparent 58%),#10142a;color:white;font:16px/1.48 system-ui,sans-serif}
+main{width:min(92vw,400px);background:#1b2140;border:1px solid #ffffff19;padding:36px 26px;text-align:center;border-radius:32px;box-shadow:0 20px 70px #08082870}
+svg{filter:drop-shadow(0 10px 24px #7861ff66)}h1{font-size:28px;letter-spacing:-.8px;margin:12px 0}p{color:#c4c9e6;margin:0 auto 25px}a,button{display:block;color:white;text-decoration:none;width:100%;padding:14px;border:0;border-radius:17px;font:inherit;font-weight:650;cursor:pointer;background:linear-gradient(115deg,#6558f7,#4275fa)}button{background:#ffffff0b;margin:10px auto 0;color:#ced7ff}small{display:block;margin-top:24px;color:#99a6cb;letter-spacing:1px}code{user-select:all;display:block;margin-top:12px}[hidden]{display:none}
+</style>
+<main><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="t" x2="1" y2="1"><stop stop-color="#aa79ff"/><stop offset="1" stop-color="#377fff"/></linearGradient></defs><rect width="84" height="84" rx="27" fill="url(#t)"/><path fill="white" d="M17 39a25 23 0 1 1 25 23h-9l-13 7 3-15a25 23 0 0 1-6-15"/><g fill="#6960fa"><circle cx="34" cy="39" r="4"/><circle cx="50" cy="39" r="4"/></g></svg>
+<h1>Pingly</h1><p>Чтобы открыть чат, перейдите по ссылке из приглашения.</p>
+<div hidden><a>Открыть в Pingly</a><button type="button">Скопировать код</button><code></code></div>
+<small>Pingly · MineGames</small></main>
+<script>
+const route=location.hash.slice(1),join=/^join\/[A-Za-z0-9]{20}$/.test(route),user=/^u\/[a-z0-9_]{4,24}$/.test(route);
+if(join||user){
+ const el=s=>document.querySelector(s),code=(join?'!':'@')+route.split('/')[1];
+ el('div').hidden=false;
+ el('h1').textContent=join?'Вас пригласили в Pingly':code;
+ el('p').textContent=join?'Войдите в Pingly и подтвердите вступление. Если приложение не открылось, вставьте код в разделе «Вступить».':'Откройте профиль в Pingly или найдите пользователя по имени.';
+ el('a').href='intent://'+route+'#Intent;scheme=pingly;package=com.minegames.pingly;end';
+ el('code').textContent=code;
+ const copy=el('button');if(user)copy.textContent='Скопировать имя';
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(code);copy.textContent='Скопировано ✓'}catch{copy.textContent='Выделите текст ниже'}};
+}
+</script></html>
